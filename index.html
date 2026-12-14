@@ -11,24 +11,44 @@
     <input type="text" id="name" placeholder="What did you buy?">
     <input type="number" id="amount" placeholder="How much?">
     <button onclick="addExpense()">Add Expense</button>
+    <button onclick="clearAll()">Clear All</button>
 
     <h2 id="total">Total: KES 0</h2>
     <ul id="list"></ul>
 
     <script>
-        let total = 0;
+        let expenses = JSON.parse(localStorage.getItem("myExpenses")) || [];
+
+        function showExpenses() {
+            let total = 0;
+            document.getElementById("list").innerHTML = "";
+            expenses.forEach(function(e) {
+                total = total + e.amount;
+                let li = document.createElement("li");
+                li.innerText = e.name + " - KES " + e.amount;
+                document.getElementById("list").appendChild(li);
+            });
+            document.getElementById("total").innerText = "Total: KES " + total;
+        }
+
         function addExpense() {
             let name = document.getElementById("name").value;
             let amount = Number(document.getElementById("amount").value);
             if (name == "" || amount == 0) { alert("Please fill both!"); return; }
-            total = total + amount;
-            document.getElementById("total").innerText = "Total: KES " + total;
-            let li = document.createElement("li");
-            li.innerText = name + " - KES " + amount;
-            document.getElementById("list").appendChild(li);
+            expenses.push({name: name, amount: amount});
+            localStorage.setItem("myExpenses", JSON.stringify(expenses));
+            showExpenses();
             document.getElementById("name").value = "";
             document.getElementById("amount").value = "";
         }
+
+        function clearAll() {
+            expenses = [];
+            localStorage.removeItem("myExpenses");
+            showExpenses();
+        }
+
+        showExpenses();
     </script>
 </body>
 </html>
