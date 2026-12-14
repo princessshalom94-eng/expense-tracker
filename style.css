@@ -1,0 +1,30 @@
+body {
+    background-color: #ffe6f0;
+    font-family: Arial;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    color: #ff1493;
+}
+
+input {
+    padding: 10px;
+    margin: 5px;
+    border: 2px solid pink;
+    border-radius: 10px;
+}
+
+button {
+    background-color: #ff1493;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+h2 {
+    color: #333;
+}
