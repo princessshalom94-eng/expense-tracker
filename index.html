@@ -17,3 +17,37 @@
 </html>
 <title>My Expense Tracker</title>
 <link rel="stylesheet" href="style.css">
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Money Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>💰 Smart Money Tracker</h1>
+    <p>Welcome to your Expense Tracker</p>
+
+    <input type="text" id="name" placeholder="What did you buy?">
+    <input type="number" id="amount" placeholder="How much?">
+    <button onclick="addExpense()">Add Expense</button>
+
+    <h2 id="total">Total: KES 0</h2>
+    <ul id="list"></ul>
+
+    <script>
+        let total = 0;
+        function addExpense() {
+            let name = document.getElementById("name").value;
+            let amount = Number(document.getElementById("amount").value);
+            if (name == "" || amount == 0) { alert("Please fill both!"); return; }
+            total = total + amount;
+            document.getElementById("total").innerText = "Total: KES " + total;
+            let li = document.createElement("li");
+            li.innerText = name + " - KES " + amount;
+            document.getElementById("list").appendChild(li);
+            document.getElementById("name").value = "";
+            document.getElementById("amount").value = "";
+        }
+    </script>
+</body>
+</html>
