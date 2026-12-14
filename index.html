@@ -10,45 +10,102 @@
 
     <input type="text" id="name" placeholder="What did you buy?">
     <input type="number" id="amount" placeholder="How much?">
+    <select id="category">
+        <option>Food</option>
+        <option>Transport</option>
+        <option>Beauty</option>
+        <option>School</option>
+        <option>Other</option>
+    </select>
+    <select id="day">
+        <option>Monday</option>
+        <option>Tuesday</option>
+        <option>Wednesday</option>
+        <option>Thursday</option>
+        <option>Friday</option>
+        <option>Saturday</option>
+        <option>Sunday</option>
+    </select>
     <button onclick="addExpense()">Add Expense</button>
     <button onclick="clearAll()">Clear All</button>
 
     <h2 id="total">Total: KES 0</h2>
+
+    <h2>📅 Weekly Timetable - How Much I Used</h2>
+    <div id="weekly"></div>
+
+    <h2>All Expenses</h2>
     <ul id="list"></ul>
+
+    <hr>
+    <h1>⏰ My Daily Timetable</h1>
+    <input type="time" id="ttime">
+    <input type="text" id="ttask" placeholder="What to do?">
+    <button onclick="addTask()">Add to Timetable</button>
+    <ul id="ttlist"></ul>
 
     <script>
         let expenses = JSON.parse(localStorage.getItem("myExpenses")) || [];
+        let tasks = JSON.parse(localStorage.getItem("myTasks")) || [];
+        let days = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
 
         function showExpenses() {
             let total = 0;
+            let perDay = {};
+            days.forEach(d => perDay[d] = 0);
             document.getElementById("list").innerHTML = "";
-            expenses.forEach(function(e) {
-                total = total + e.amount;
+            expenses.forEach(function(e, i) {
+                total += e.amount;
+                perDay[e.day] = (perDay[e.day] || 0) + e.amount;
                 let li = document.createElement("li");
-                li.innerText = e.name + " - KES " + e.amount;
+                li.innerText = e.day + " - " + e.name + " - KES " + e.amount + " [" + e.category + "] ";
+                let del = document.createElement("button");
+                del.innerText = "❌";
+                del.onclick = function() { expenses.splice(i, 1); saveExpenses(); showExpenses(); };
+                li.appendChild(del);
                 document.getElementById("list").appendChild(li);
             });
             document.getElementById("total").innerText = "Total: KES " + total;
+            let w = "";
+            days.forEach(d => { w += "<p><b>" + d + ":</b> KES " + perDay[d] + "</p>"; });
+            document.getElementById("weekly").innerHTML = w;
         }
-
+        function saveExpenses() { localStorage.setItem("myExpenses", JSON.stringify(expenses)); }
         function addExpense() {
             let name = document.getElementById("name").value;
             let amount = Number(document.getElementById("amount").value);
+            let category = document.getElementById("category").value;
+            let day = document.getElementById("day").value;
             if (name == "" || amount == 0) { alert("Please fill both!"); return; }
-            expenses.push({name: name, amount: amount});
-            localStorage.setItem("myExpenses", JSON.stringify(expenses));
-            showExpenses();
+            expenses.push({name: name, amount: amount, category: category, day: day});
+            saveExpenses(); showExpenses();
             document.getElementById("name").value = "";
             document.getElementById("amount").value = "";
         }
+        function clearAll() { expenses = []; saveExpenses(); showExpenses(); }
 
-        function clearAll() {
-            expenses = [];
-            localStorage.removeItem("myExpenses");
-            showExpenses();
+        function showTasks() {
+            document.getElementById("ttlist").innerHTML = "";
+            tasks.forEach(function(t, i) {
+                let li = document.createElement("li");
+                li.innerText = t.time + " - " + t.task + " ";
+                let del = document.createElement("button");
+                del.innerText = "❌";
+                del.onclick = function() { tasks.splice(i, 1); localStorage.setItem("myTasks", JSON.stringify(tasks)); showTasks(); };
+                li.appendChild(del);
+                document.getElementById("ttlist").appendChild(li);
+            });
         }
-
-        showExpenses();
+        function addTask() {
+            let time = document.getElementById("ttime").value;
+            let task = document.getElementById("ttask").value;
+            if (time == "" || task == "") { alert("Fill time and task!"); return; }
+            tasks.push({time: time, task: task});
+            localStorage.setItem("myTasks", JSON.stringify(tasks));
+            showTasks();
+            document.getElementById("ttask").value = "";
+        }
+        showExpenses(); showTasks();
     </script>
 </body>
 </html>
