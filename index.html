@@ -147,4 +147,50 @@ cat > index.html << 'EOF'
 </body>
 </html>
 EOF
+cat > index.html << 'EOF'
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Money Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>💰 Smart Money Tracker</h1>
+<p>Welcome to your Expense Tracker</p>
+
+<div class="card">
+<input id="name" placeholder="What did you buy?">
+<input id="amount" type="number" placeholder="How much?">
+<select id="category">
+<option>Food</option><option>Transport</option><option>Airtime</option><option>Other</option>
+</select>
+<select id="day">
+<option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+</select>
+<button onclick="addExpense()">Add Expense</button>
+<button class="clear" onclick="clearAll()">Clear All</button>
+</div>
+
+<div class="total-card">
+<span>Total Spent</span>
+<h2 id="total">KES 0</h2>
+</div>
+
+<div class="card">
+<h3>📊 Total Per Category</h3>
+<p>🍔 Food: <b id="catFood">KES 0</b></p>
+<p>🚌 Transport: <b id="catTransport">KES 0</b></p>
+<p>📱 Airtime: <b id="catAirtime">KES 0</b></p>
+<p>🛍️ Other: <b id="catOther">KES 0</b></p>
+</div>
+
+<div class="card">
+<h3>📅 Weekly Timetable - How Much I Used</h3>
+<ul id="list"></ul>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
+EOF
 
