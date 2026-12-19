@@ -15,3 +15,16 @@ input, select { width: 100%; padding: 13px; margin: 6px 0; border: 2px solid #E2
 button { width: 100%; padding: 14px; border: none; border-radius: 14px; background: #0F766E; color: white; font-weight: 700; margin-top: 8px; }
 EOF
 cat style.css
+cat > style.css << 'EOF'
+* { box-sizing: border-box; font-family: sans-serif; }
+body { margin: 0; background: #F1F5F4; color: #1E293B; padding: 15px; }
+h1 { text-align: center; color: #0F766E; font-size: 26px; }
+.card { background: white; border-radius: 20px; padding: 18px; margin-bottom: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+.total-card { background: linear-gradient(135deg,#0F766E,#14B8A6); color: white; border-radius: 22px; padding: 22px; text-align: center; margin-bottom: 18px; }
+.total-card h2 { margin: 5px 0 0; font-size: 32px; }
+input, select { width: 100%; padding: 13px; margin: 6px 0; border: 2px solid #E2E8F0; border-radius: 14px; font-size: 15px; background: #F8FAFC; }
+button { width: 100%; padding: 14px; border: none; border-radius: 14px; background: #0F766E; color: white; font-weight: 700; margin-top: 8px; font-size: 16px; }
+button.clear { background: #E2E8F0; color: #334155; }
+ul { list-style: none; padding: 0; }
+li { background: #F8FAFC; padding: 10px; border-radius: 12px; margin-bottom: 8px; }
+EOF
